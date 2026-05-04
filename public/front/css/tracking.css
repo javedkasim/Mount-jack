@@ -1,0 +1,555 @@
+/* --------------------
+        container
+        --------------------*/
+
+        *{
+            font-family: math ;
+        }
+
+        .wrap {
+    margin: 150px auto 30px;
+    position: relative;
+    width: 460px;
+    background: #8E0E00;  /* fallback for old browsers */
+background: -webkit-linear-gradient(to left, #1F1C18, #8E0E00);  /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to left, #1F1C18, #8E0E00); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+    border-radius: 15px;
+    padding: 272px 45px 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+/*--------------------
+        confirmation
+        --------------------*/
+.confirmation {
+    position: absolute;
+    top: 96px;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    transition: opacity 300ms ease 300ms;
+}
+
+.confirmation.visible {
+    opacity: 1;
+}
+
+.all-good {
+    display: block;
+    margin: 40px auto 0;
+    width: 60px;
+}
+
+.apple-logo {
+    fill: #fff;
+    display: block;
+    margin: 0 auto;
+    width: 80px;
+}
+
+.card {
+    border: none !important;
+}
+
+.path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+}
+
+.path.circle {
+    -webkit-animation: dash 0.9s ease-in-out;
+    animation: dash 0.9s ease-in-out;
+}
+
+.path.line {
+    stroke-dashoffset: 1000;
+    -webkit-animation: dash 0.9s 0.35s ease-in-out forwards;
+    animation: dash 0.9s 0.35s ease-in-out forwards;
+}
+
+.path.check {
+    stroke-dashoffset: -100;
+    -webkit-animation: dash-check 0.9s 0.35s ease-in-out forwards;
+    animation: dash-check 0.9s 0.35s ease-in-out forwards;
+}
+
+p {
+    text-align: center;
+    margin: 20px 0 60px;
+    font-size: 1.25em;
+}
+
+p.success {
+    color: #777;
+}
+
+@-webkit-keyframes dash {
+    0% {
+        stroke-dashoffset: 1000;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes dash {
+    0% {
+        stroke-dashoffset: 1000;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@-webkit-keyframes dash-check {
+    0% {
+        stroke-dashoffset: -100;
+    }
+
+    100% {
+        stroke-dashoffset: 900;
+    }
+}
+
+@keyframes dash-check {
+    0% {
+        stroke-dashoffset: -100;
+    }
+
+    100% {
+        stroke-dashoffset: 900;
+    }
+}
+
+/*--------------------
+        Buttons
+        --------------------*/
+.button-cnt {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+}
+
+.btn {
+    border: none;
+    position: absolute;
+    height: 44px;
+    z-index: 2;
+    top: 300px;
+    cursor: pointer;
+    font-size: 18px;
+    text-align: center;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 150ms ease;
+    outline: none !important;
+}
+
+.btn:hover {
+    color: white !important;
+}
+
+.primary-cta {
+background:black;
+    border-radius: 10px;
+    border: 2px solid white;
+    color: white;
+    padding: 0 0;
+    pointer-events: auto;
+    width: 170px;
+    z-index: 9;
+    transition: all 150ms ease;
+    will-change: transform, box-shadow, background;
+}
+
+.primary-cta.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.secondary-cta {
+    background: black;
+    border-radius: 10px;
+    padding: 0 24px;
+    pointer-events: auto;
+    width: 150px;
+    z-index: 9;
+    transition: all 150ms ease;
+    will-change: transform, box-shadow, background;
+    position: relative;
+}
+
+.secondary-cta--done {
+    background: transparent;
+    color: white;
+}
+
+.secondary-cta--send {
+    border: 1px solid black;
+    border: 2px solid white;
+    color: #fff;
+}
+
+.secondary-cta.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/*--------------------
+        Form
+        --------------------*/
+.form fieldset {
+    border: none;
+    padding: 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.order{
+    font-size: 22px;
+    font-weight: 300;
+    padding: 20px;
+    text-align: center;
+}
+
+.form fieldset label {
+    display: inline-block;
+    color: white;
+    font-size: 20px;
+    padding: 4px;
+    margin: 5px;
+    font-weight: 900;
+}
+
+.form fieldset input {
+    background-color: #fff;
+    width: 100%;
+    height: 38px;
+    color: #000;
+    padding: 8px;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none !important;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    /* position: absolute; */
+    /* right: 24px; */
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.form fieldset input.input-card-info {
+    display: inline-block;
+    width: 250px;
+    border-radius: 16px;
+}
+
+.form fieldset input.input-card-info--lg {
+    height: 100px;
+}
+
+.form fieldset .select {
+    position: relative;
+}
+
+.form fieldset .select::after {
+    content: "";
+    border-top: 8px solid #222;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    right: 10px;
+    pointer-events: none;
+}
+
+.form fieldset .select select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    position: absolute;
+    padding: 0;
+    border: none;
+    width: 100%;
+    outline: none !important;
+    top: 6px;
+    left: 6px;
+    background: none;
+}
+
+.form fieldset .select select :-moz-focusring {
+    color: transparent;
+    text-shadow: 0 0 0 #000;
+}
+
+/*--------------------
+        Credit Card
+        --------------------*/
+.gift-card-box {
+    perspective: 1000;
+    width: 400px;
+    height: 280px;
+    position: absolute;
+    top: -112px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.gift-card-box .flip {
+    transform: rotateY(180deg);
+}
+
+/*../img/order.jfif*/
+
+.gift-card-box .front {
+    background-image: url("https://images.unsplash.com/photo-1620799139834-6b8f844fbe61?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHQlMjBzaGlydHN8ZW58MHwwfDB8fHww");
+    background-size: 100% 100%;
+    background-color:black;
+    background-repeat: no-repeat;
+}
+
+.gift-card-box .front,
+.gift-card-box .back {
+    width: 400px;
+    height: 250px;
+    border-radius: 15px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    position: absolute;
+    color: #fff;
+    font-family: sans-serif;
+    border: 2px solid black;
+    top: 0;
+    left: 0;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+.gift-card-box .front.back,
+.gift-card-box .back.back {
+    background: #ED213A;  /* fallback for old browsers */
+background: -webkit-linear-gradient(to top, #93291E, #ED213A);  /* Chrome 10-25, Safari 5.1-6 */
+background: linear-gradient(to top, #93291E, #ED213A); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+}
+
+.gift-card-box .card {
+    transition: 600ms;
+    transform-style: preserve-3d;
+    position: relative;
+    transition: all 1s ease-in-out;
+}
+
+.gift-card-box .card.whoosh {
+    -webkit-animation: whooshAnimation 2400ms;
+    animation: whooshAnimation 2400ms;
+}
+
+@-webkit-keyframes whooshAnimation {
+    50% {
+        transform: translateY(-150vh);
+    }
+
+    75% {
+        transform: translateX(150vw);
+    }
+}
+
+@keyframes whooshAnimation {
+    50% {
+        transform: translateY(-150vh);
+    }
+
+    75% {
+        transform: translateX(150vw);
+    }
+}
+
+.gift-card-box .front-logo-cnt {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.gift-card-box .font-logo {
+    width: 300px;
+}
+
+.gift-card-box .card-description {
+    font-family: sans-serif;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.gift-card-box .front {
+    z-index: 2;
+    transform: rotateY(0deg);
+}
+
+.gift-card-box .back {
+    transform: rotateY(180deg);
+}
+.track {
+    color: #2c3e50;
+    font-family: "Montserrat", sans-serif;
+    width: 40rem;
+    font-weight: 300;
+    min-height: 100vh;
+    position: relative;
+    display: block;
+    margin: 2rem auto;
+}
+
+h2,
+h4,
+h6 {
+    margin: 0;
+    padding: 0;
+    display: inline-block;
+}
+
+.root {
+    padding: 3rem 1.5rem;
+    border-radius: 5px;
+    box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.3);
+}
+
+figure {
+    display: flex;
+}
+
+figure img {
+    width: 8rem;
+    height: 8rem;
+    border-radius: 50%;
+    border: 1px solid black;
+    margin-right: 1.5rem;
+}
+
+figure figcaption {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+figure figcaption h4 {
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+figure figcaption h6 {
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+figure figcaption h2 {
+    font-size: 1.6rem;
+    font-weight: 500;
+}
+
+.order-track {
+    margin-top: 2rem;
+    padding: 0 1rem;
+    border-top: 1px dashed #2c3e50;
+    padding-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.order-track-step {
+    display: flex;
+    height: 7rem;
+}
+
+.order-track-step:last-child {
+    /* overflow: hidden; */
+    /* height: 4rem; */
+}
+
+.order-track-step:last-child .order-track-status span:last-of-type {
+    display: none;
+}
+
+.order-track-status {
+    margin-right: 1.5rem;
+    position: relative;
+}
+
+.order-track-status-dot {
+    display: block;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: black;
+}
+
+.order-track-status-line {
+    display: block;
+    margin: 0 auto;
+    width: 2px;
+    height: 7rem;
+    background: black;
+}
+
+.order-track-text-stat {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 3px;
+}
+
+.order-track-text-sub {
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+.order-track {
+    transition: all 0.3s height 0.3s;
+    transform-origin: top center;
+}
+
+
+@media (max-width: 767px) {
+.track{
+    width:22rem;
+}
+figure figcaption h4{
+        font-size: 1.0rem;
+
+}
+figure{
+    margin: 0px;
+}
+.order-track-text-stat{
+    font-size: 1.0rem;
+}
+
+.wrap{
+    width: 95%;
+}
+.gift-card-box .front, .gift-card-box .back{
+    width: 75% !important;
+            margin-left: 49px;
+
+}
+
+.order-img{
+        width: 97%;
+
+}
+
+.primary-cta{
+    width: 167px;
+}
+
+.order{
+    font-size: 18px !important;
+}
+.form fieldset input.input-card-info{
+    width: 100px !important;
+}
+}
